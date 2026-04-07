@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:jpa="http://www.springframework.org/schema/data/jpa"
+       xsi:schemaLocation="
+         http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd
+         http://www.springframework.org/schema/context https://www.springframework.org/schema/context/spring-context.xsd
+         http://www.springframework.org/schema/data/jpa https://www.springframework.org/schema/data/jpa/spring-jpa.xsd">
+
+    <!-- Load application.properties so ${...} works in XML -->
+    <context:property-placeholder location="classpath:application.properties"/>
+
+    <!-- Spring Data repository beans via XML (no @Repository needed) -->
+    <jpa:repositories base-package="com.anis.fileupload.repository"/>
+
+    <!-- Service bean wired via XML -->
+    <bean id="imageDataService" class="com.anis.fileupload.service.ImageDataService">
+        <constructor-arg ref="imageDataRepository"/>
+    </bean>
+
+    <!-- Gemini integration beans via XML -->
+    <bean id="geminiClient" class="com.anis.fileupload.service.GeminiClient">
+        <constructor-arg value="${gemini.apiKey}"/>
+        <constructor-arg value="${gemini.model:gemini-2.0-flash}"/>
+    </bean>
+
+    <bean id="geminiChatService" class="com.anis.fileupload.service.GeminiChatService">
+        <constructor-arg ref="geminiClient"/>
+        <constructor-arg ref="imageDataService"/>
+    </bean>
+
+    <!-- ===== Extract DB wiring (extractvalue_db) ===== -->
+
+    <!-- second datasource (extractvalue_db) -->
+    <bean id="extractDataSource" class="com.zaxxer.hikari.HikariDataSource" destroy-method="close">
+        <property name="jdbcUrl" value="${extract.datasource.url}" />
+        <property name="username" value="${extract.datasource.username}" />
+        <property name="password" value="${extract.datasource.password}" />
+        <property name="driverClassName" value="${extract.datasource.driverClassName:com.mysql.cj.jdbc.Driver}" />
+    </bean>
+
+    <!-- JdbcTemplate bound to extractvalue_db -->
+    <bean id="extractJdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate">
+        <constructor-arg ref="extractDataSource"/>
+    </bean>
+
+    <!-- ExtractService bean (THIS is what your controller needs) -->
+    <bean id="extractService" class="com.anis.fileupload.service.ExtractService">
+        <constructor-arg ref="extractJdbcTemplate"/>
+        <constructor-arg value="${extract.uploadDir:./extract_uploads}"/>
+    </bean>
+
+</beans>

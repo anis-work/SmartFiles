@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Data Extraction</title>
+    <style>
+        body{ font-family: Arial, sans-serif; padding:24px; background:#f8fafc; }
+        .card{ background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:18px; max-width:900px; margin:0 auto; }
+        .row{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+        .btn{ background:#2563eb; color:#fff; border:none; border-radius:8px; padding:10px 14px; cursor:pointer; font-weight:600; }
+        .btn:hover{ background:#1d4ed8; }
+        .message{ margin-top:12px; padding:10px 12px; border:1px solid #86efac; background:#ecfdf5; color:#065f46; border-radius:8px; }
+        .message:empty{ display:none; }
+        a{ color:#2563eb; text-decoration:none; font-weight:600; }
+    </style>
+</head>
+
+<body>
+<div class="card">
+
+    <div class="row" style="justify-content:space-between;">
+        <h2 style="margin:0;">Data Extraction</h2>
+        <a href="/">← Back to File Explorer</a>
+    </div>
+
+    <p>
+        Upload CSV, JSON, or XLSX. The app dynamically maps file headers to columns in
+        <b>extractvalue_db.extracted_data</b>.
+    </p>
+
+
+    <form method="POST" action="/extract/upload" enctype="multipart/form-data">
+        <div class="row">
+            <input type="file" name="file" required />
+
+            <label>
+                <input type="checkbox" name="savePhysical" value="true" />
+                Save Physical File
+            </label>
+
+            <button class="btn" type="submit">Upload &amp; Process</button>
+        </div>
+    </form>
+
+    <div class="message" th:text="${message}"></div>
+
+    <hr style="margin:18px 0; border:none; border-top:1px solid #e2e8f0;" />
+
+    <h3>3 Sample CSV Structures (for dynamic mapping tests)</h3>
+    <pre style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0; overflow:auto;">
+1) UserData.csv
+user_id,full_name,email,phone,created_at,status
+101,Anis Shaikh,anis@example.com,9999999999,2026-04-01T10:15:00,ACTIVE
+
+2) SalesRecords.csv
+order_id,order_date,customer,product,quantity,unit_price,currency,region
+5001,2026-03-28,Acme Corp,Valve,12,49.99,USD,APAC
+
+3) Inventory.csv
+sku,warehouse,category,on_hand,reorder_level,last_restocked,supplier
+SKU-1001,Pune-01,Fittings,240,50,2026-03-10,SulzerVendor
+    </pre>
+
+</div>
+</body>
+</html>

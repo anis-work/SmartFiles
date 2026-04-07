@@ -1,0 +1,1015 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="en" xmlns:th="http://www.thymeleaf.org">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <meta name="viewport" content="width=device-width, initial-scale=1.0">-->
+<!--    <title>Document Management</title>-->
+<!--    <link rel="preconnect" href="https://fonts.googleapis.com">-->
+<!--    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>-->
+<!--    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">-->
+<!--    <style>-->
+<!--        /* Base Variables & Reset */-->
+<!--        :root {-->
+<!--            &#45;&#45;primary: #2563eb;-->
+<!--            &#45;&#45;primary-hover: #1d4ed8;-->
+<!--            &#45;&#45;bg-color: #f8fafc;-->
+<!--            &#45;&#45;card-bg: #ffffff;-->
+<!--            &#45;&#45;text-main: #0f172a;-->
+<!--            &#45;&#45;text-muted: #64748b;-->
+<!--            &#45;&#45;border-color: #e2e8f0;-->
+<!--            &#45;&#45;success-bg: #ecfdf5;-->
+<!--            &#45;&#45;success-text: #076732;-->
+<!--            &#45;&#45;success-border: #00ff9d;-->
+<!--        }-->
+
+<!--        * {-->
+<!--            box-sizing: border-box;-->
+<!--            margin: 0;-->
+<!--            padding: 0;-->
+<!--        }-->
+
+<!--        body {-->
+<!--            font-family: 'Inter', sans-serif;-->
+<!--            background-color: var(&#45;&#45;bg-color);-->
+<!--            color: var(&#45;&#45;text-main);-->
+<!--            line-height: 1.5;-->
+<!--            -webkit-font-smoothing: antialiased;-->
+<!--        }-->
+
+<!--        /* Top Navigation Bar */-->
+<!--        .topbar {-->
+<!--            background-color: var(&#45;&#45;card-bg);-->
+<!--            border-bottom: 1px solid var(&#45;&#45;border-color);-->
+<!--            padding: 16px 32px;-->
+<!--            display: flex;-->
+<!--            align-items: center;-->
+<!--            gap: 12px;-->
+<!--            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);-->
+<!--        }-->
+
+<!--        .topbar h1 {-->
+<!--            font-size: 1.25rem;-->
+<!--            font-weight: 600;-->
+<!--            color: var(&#45;&#45;text-main);-->
+<!--        }-->
+
+<!--        /* Layout Container */-->
+<!--        .container {-->
+<!--            max-width: 1000px;-->
+<!--            margin: 40px auto;-->
+<!--            padding: 0 20px;-->
+<!--            display: flex;-->
+<!--            flex-direction: column;-->
+<!--            gap: 24px;-->
+<!--        }-->
+
+<!--        /* Card Component */-->
+<!--        .card {-->
+<!--            background-color: var(&#45;&#45;card-bg);-->
+<!--            border: 1px solid var(&#45;&#45;border-color);-->
+<!--            border-radius: 12px;-->
+<!--            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);-->
+<!--            overflow: hidden;-->
+<!--        }-->
+
+<!--        .card-header {-->
+<!--            padding: 20px 24px;-->
+<!--            border-bottom: 1px solid var(&#45;&#45;border-color);-->
+<!--            background-color: #fcfcfd;-->
+<!--        }-->
+
+<!--        .card-header h2 {-->
+<!--            font-size: 1.125rem;-->
+<!--            font-weight: 600;-->
+<!--        }-->
+
+<!--        .card-header p {-->
+<!--            font-size: 0.875rem;-->
+<!--            color: var(&#45;&#45;text-muted);-->
+<!--            margin-top: 4px;-->
+<!--        }-->
+
+<!--        .card-body {-->
+<!--            padding: 24px;-->
+<!--        }-->
+
+<!--        /* Upload Form Styling */-->
+<!--        .upload-area {-->
+<!--            border: 2px dashed var(&#45;&#45;border-color);-->
+<!--            border-radius: 8px;-->
+<!--            padding: 24px;-->
+<!--            display: flex;-->
+<!--            align-items: center;-->
+<!--            justify-content: space-between;-->
+<!--            background-color: #f8fafc;-->
+<!--            transition: border-color 0.2s;-->
+<!--        }-->
+
+<!--        .upload-area:hover {-->
+<!--            border-color: #cbd5e1;-->
+<!--        }-->
+
+<!--        /* Custom File Input */-->
+<!--        input[type="file"] {-->
+<!--            font-family: 'Inter', sans-serif;-->
+<!--            font-size: 0.875rem;-->
+<!--            color: var(&#45;&#45;text-muted);-->
+<!--            cursor: pointer;-->
+<!--        }-->
+
+<!--        input[type="file"]::file-selector-button {-->
+<!--            background-color: #ffffff;-->
+<!--            border: 1px solid var(&#45;&#45;border-color);-->
+<!--            border-radius: 6px;-->
+<!--            padding: 8px 16px;-->
+<!--            margin-right: 16px;-->
+<!--            font-weight: 500;-->
+<!--            color: var(&#45;&#45;text-main);-->
+<!--            cursor: pointer;-->
+<!--            transition: all 0.2s;-->
+<!--            box-shadow: 0 1px 2px rgba(0,0,0,0.05);-->
+<!--        }-->
+
+<!--        input[type="file"]::file-selector-button:hover {-->
+<!--            background-color: #f1f5f9;-->
+<!--        }-->
+
+<!--        /* Primary Button */-->
+<!--        button[type="submit"] {-->
+<!--            background-color: var(&#45;&#45;primary);-->
+<!--            color: white;-->
+<!--            border: none;-->
+<!--            border-radius: 6px;-->
+<!--            padding: 10px 20px;-->
+<!--            font-size: 0.875rem;-->
+<!--            font-weight: 500;-->
+<!--            cursor: pointer;-->
+<!--            display: flex;-->
+<!--            align-items: center;-->
+<!--            gap: 8px;-->
+<!--            box-shadow: 0 1px 2px rgba(0,0,0,0.05);-->
+<!--            transition: background-color 0.2s, transform 0.1s;-->
+<!--        }-->
+
+<!--        button[type="submit"]:hover {-->
+<!--            background-color: var(&#45;&#45;primary-hover);-->
+<!--        }-->
+
+<!--        button[type="submit"]:active {-->
+<!--            transform: scale(0.98);-->
+<!--        }-->
+
+<!--        /* Success Message Banner */-->
+<!--        .message {-->
+<!--            background-color: var(&#45;&#45;success-bg);-->
+<!--            color: var(&#45;&#45;success-text);-->
+<!--            border: 1px solid var(&#45;&#45;success-border);-->
+<!--            padding: 12px 16px;-->
+<!--            border-radius: 6px;-->
+<!--            font-size: 0.875rem;-->
+<!--            font-weight: 500;-->
+<!--            margin-top: 16px;-->
+<!--            display: flex;-->
+<!--            align-items: center;-->
+<!--            gap: 8px;-->
+<!--        }-->
+
+<!--        .message:empty {-->
+<!--            display: none;-->
+<!--        }-->
+
+<!--        /* Table Styling */-->
+<!--        table {-->
+<!--            width: 100%;-->
+<!--            border-collapse: collapse;-->
+<!--            text-align: left;-->
+<!--        }-->
+
+<!--        th, td {-->
+<!--            padding: 16px 24px;-->
+<!--            font-size: 0.875rem;-->
+<!--        }-->
+
+<!--        th {-->
+<!--            background-color: #fcfcfd;-->
+<!--            font-weight: 600;-->
+<!--            color: var(&#45;&#45;text-muted);-->
+<!--            text-transform: uppercase;-->
+<!--            letter-spacing: 0.05em;-->
+<!--            font-size: 0.75rem;-->
+<!--            border-bottom: 1px solid var(&#45;&#45;border-color);-->
+<!--        }-->
+
+<!--        td {-->
+<!--            border-bottom: 1px solid var(&#45;&#45;border-color);-->
+<!--            color: var(&#45;&#45;text-main);-->
+<!--        }-->
+
+<!--        tbody tr:last-child td {-->
+<!--            border-bottom: none;-->
+<!--        }-->
+
+<!--        tbody tr:hover {-->
+<!--            background-color: #f8fafc;-->
+<!--        }-->
+
+<!--        /* File Name Styling */-->
+<!--        .file-name {-->
+<!--            font-weight: 500;-->
+<!--            display: flex;-->
+<!--            align-items: center;-->
+<!--            gap: 10px;-->
+<!--        }-->
+
+<!--        /* Download Button */-->
+<!--        .download-btn {-->
+<!--            display: inline-flex;-->
+<!--            align-items: center;-->
+<!--            gap: 6px;-->
+<!--            color: var(&#45;&#45;text-main);-->
+<!--            text-decoration: none;-->
+<!--            font-weight: 500;-->
+<!--            font-size: 0.875rem;-->
+<!--            padding: 6px 12px;-->
+<!--            border: 1px solid var(&#45;&#45;border-color);-->
+<!--            border-radius: 6px;-->
+<!--            background-color: #ffffff;-->
+<!--            transition: all 0.2s ease;-->
+<!--            box-shadow: 0 1px 2px rgba(0,0,0,0.05);-->
+<!--        }-->
+
+<!--        .download-btn:hover {-->
+<!--            background-color: #f8fafc;-->
+<!--            border-color: #cbd5e1;-->
+<!--            color: var(&#45;&#45;primary);-->
+<!--        }-->
+<!--    </style>-->
+<!--</head>-->
+<!--<body>-->
+
+<!--&lt;!&ndash; Top Navigation &ndash;&gt;-->
+<!--<header class="topbar">-->
+<!--    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#2563eb">-->
+<!--        <path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"></path>-->
+<!--        <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>-->
+<!--        <path d="M3 15h6"></path>-->
+<!--        <path d="M6 12v6"></path>-->
+<!--    </svg>-->
+<!--    <h1>System Gateway</h1>-->
+<!--</header>-->
+
+<!--<div class="container">-->
+
+<!--    &lt;!&ndash; Upload Card &ndash;&gt;-->
+<!--    <div class="card">-->
+<!--        <div class="card-header">-->
+<!--            <h2>Upload File</h2>-->
+<!--            <p>Select a document from your device to securely upload to the server.</p>-->
+<!--        </div>-->
+<!--        <div class="card-body">-->
+<!--            <form class="upload-area" method="POST" action="/upload" enctype="multipart/form-data">-->
+<!--                <input type="file" name="file" required>-->
+<!--                <button type="submit">-->
+<!--                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">-->
+<!--                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>-->
+<!--                        <polyline points="17 8 12 3 7 8"></polyline>-->
+<!--                        <line x1="12" y1="3" x2="12" y2="15"></line>-->
+<!--                    </svg>-->
+<!--                    Upload Document-->
+<!--                </button>-->
+<!--            </form>-->
+
+<!--            &lt;!&ndash; Success Message &ndash;&gt;-->
+<!--            <p class="message" th:text="${message}"></p>-->
+<!--        </div>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; Files Table Card &ndash;&gt;-->
+<!--    <div class="card">-->
+<!--        <div class="card-header">-->
+<!--            <h2>Uploaded Files</h2>-->
+<!--            <p>Manage and download files previously uploaded to the system.</p>-->
+<!--        </div>-->
+
+<!--        <div style="overflow-x: auto;">-->
+<!--            <table>-->
+<!--                <thead>-->
+<!--                <tr>-->
+<!--                    <th>File Name</th>-->
+<!--                    <th>Size</th>-->
+<!--                    <th>Uploaded At</th>-->
+<!--                    <th style="text-align: right;">Action</th>-->
+<!--                </tr>-->
+<!--                </thead>-->
+<!--                <tbody>-->
+
+<!--                <tr th:each="file : ${files}">-->
+
+<!--                    &lt;!&ndash; File name &ndash;&gt;-->
+<!--                    <td>-->
+<!--                        <div class="file-name">-->
+<!--                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">-->
+<!--                                <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>-->
+<!--                                <polyline points="13 2 13 9 20 9"></polyline>-->
+<!--                            </svg>-->
+<!--                            <span th:text="${file.name}"></span>-->
+<!--                        </div>-->
+<!--                    </td>-->
+
+<!--                    &lt;!&ndash; File size in KB &ndash;&gt;-->
+<!--                    <td th:text="${file.size / 1024} + ' KB'"></td>-->
+
+<!--                    &lt;!&ndash; Upload timestamp &ndash;&gt;-->
+<!--                    <td th:text="${#temporals.format(file.uploadedAt, 'dd-MM-yyyy HH:mm:ss')}"></td>-->
+
+<!--                    &lt;!&ndash; Download link &ndash;&gt;-->
+<!--                    <td style="text-align: right;">-->
+<!--                        <a class="download-btn" th:href="@{/files/{id}(id=${file.id})}">-->
+<!--                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">-->
+<!--                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>-->
+<!--                                <polyline points="7 10 12 15 17 10"></polyline>-->
+<!--                                <line x1="12" y1="15" x2="12" y2="3"></line>-->
+<!--                            </svg>-->
+<!--                            Download-->
+<!--                        </a>-->
+<!--                    </td>-->
+<!--                </tr>-->
+
+<!--                </tbody>-->
+<!--            </table>-->
+<!--        </div>-->
+<!--    </div>-->
+
+<!--</div>-->
+
+<!--</body>-->
+<!--</html>-->
+
+
+<!----VERSION 2----------------------------------------------------------------------------------
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> SmartDocs </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Base Variables & Reset */
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --danger: #ef4444;
+            --danger-hover: #dc2626;
+            --success-bg: #ecfdf5;
+            --success-text: #076732;
+            --success-border: #00ff9d;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* Top Navigation Bar */
+        .topbar {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .topbar h1 { font-size: 1.25rem; font-weight: 600; }
+
+        /* Layout Container */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Card Component */
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border-color);
+            background-color: #fcfcfd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-content h2 { font-size: 1.125rem; font-weight: 600; }
+        .header-content p { font-size: 0.875rem; color: var(--text-muted); margin-top: 4px; }
+
+        .card-body { padding: 24px; }
+
+        /* Buttons */
+        .btn {
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-hover); }
+
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-danger:hover { background: var(--danger-hover); }
+
+        .btn-outline { background: white; border: 1px solid var(--border-color); color: var(--text-main); }
+        .btn-outline:hover { background: #f8fafc; border-color: #cbd5e1; color: var(--primary); }
+
+        /* Upload Area */
+        .upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #f8fafc;
+        }
+
+        /* Table */
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 16px 24px; font-size: 0.875rem; border-bottom: 1px solid var(--border-color); }
+        th { background: #fcfcfd; font-weight: 600; color: var(--text-muted); text-transform: uppercase; font-size: 0.75rem; }
+        .file-name { font-weight: 500; display: flex; align-items: center; gap: 10px; }
+
+        /* AI Drawer Components */
+        .ai-drawer {
+            position: fixed; top: 0; right: 0; height: 100vh; width: 400px;
+            transform: translateX(360px); transition: transform .3s ease;
+            z-index: 1000; display: flex; box-shadow: -5px 0 15px rgba(0,0,0,0.05);
+        }
+        .ai-drawer.open { transform: translateX(0); }
+
+        .ai-tab {
+            width: 40px; background: var(--primary); color: #fff; cursor: pointer;
+            writing-mode: vertical-rl; text-orientation: mixed;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; border-radius: 8px 0 0 8px;
+        }
+
+        .ai-panel { flex: 1; background: #fff; display: flex; flex-direction: column; }
+        .ai-header { padding: 20px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
+        .ai-messages { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 12px; background: #f9fafb; }
+
+        .msg-user { align-self: flex-end; background: var(--primary); color: white; padding: 10px 14px; border-radius: 12px 12px 0 12px; max-width: 85%; font-size: 0.9rem; }
+        .msg-ai { align-self: flex-start; background: white; border: 1px solid var(--border-color); padding: 10px 14px; border-radius: 12px 12px 12px 0; max-width: 85%; font-size: 0.9rem; }
+
+        .ai-input-area { padding: 20px; border-top: 1px solid var(--border-color); display: flex; gap: 8px; }
+        .ai-input-area input { flex: 1; padding: 10px; border: 1px solid var(--border-color); border-radius: 6px; outline: none; }
+    </style>
+</head>
+<body>
+
+<header class="topbar">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="null" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#2563eb"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M3 15h6"></path><path d="M6 12v6"></path></svg>
+    <h1>SmartDocs</h1>
+</header>
+
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <div class="header-content">
+                <h2>Upload File</h2>
+                <p>Select a document to securely upload to the server.</p>
+            </div>
+        </div>
+        <div class="card-body">
+            <form class="upload-area" method="POST" action="/upload" enctype="multipart/form-data">
+                <input type="file" name="file" required>
+                <button type="submit" class="btn btn-primary">Upload Document</button>
+            </form>
+            <p class="message" th:text="${message}"></p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div class="header-content">
+                <h2>Uploaded Files</h2>
+                <p>Manage and perform actions on your data.</p>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <a th:href="@{/extract}" class="btn btn-outline">Data Extraction</a>
+                <button type="submit" form="bulkDeleteForm" class="btn btn-danger" onclick="return confirmBulkDelete();">
+                    Delete Selected
+                </button>
+            </div>
+        </div>
+
+        <form id="bulkDeleteForm" action="/deleteSelected" method="POST"></form>
+
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                <tr>
+                    <th style="width: 50px;"><input type="checkbox" id="selectAll"></th>
+                    <th>File Name</th>
+                    <th>Size</th>
+                    <th>Uploaded At</th>
+                    <th style="text-align: right;">Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="file : ${files}">
+                    <td><input type="checkbox" class="rowChk" name="selectedIds" th:value="${file.id}" form="bulkDeleteForm"></td>
+                    <td>
+                        <div class="file-name">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline></svg>
+                            <span th:text="${file.name}"></span>
+                        </div>
+                    </td>
+                    <td th:text="${file.size / 1024} + ' KB'"></td>
+                    <td th:text="${#temporals.format(file.uploadedAt, 'dd-MM-yyyy HH:mm:ss')}"></td>
+                    <td style="text-align: right;">
+                        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                            <a class="btn btn-outline" th:href="@{/files/{id}(id=${file.id})}">Download</a>
+                            <form th:action="@{/delete/{id}(id=${file.id})}" method="POST" style="margin:0;">
+                                <button type="submit" class="btn btn-danger" onclick="return confirm('Delete this file?');">Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div id="aiDrawer" class="ai-drawer">
+    <div class="ai-tab" onclick="toggleAiDrawer()">TALK WITH FILES</div>
+    <div class="ai-panel">
+        <div class="ai-header">
+            <span style="font-weight: 600;">AI Assistant</span>
+            <button onclick="toggleAiDrawer()" style="background:none; border:none; font-size: 24px; cursor:pointer;">&times;</button>
+        </div>
+        <div id="aiMessages" class="ai-messages">
+            <div class="msg-ai">Hello! Select files from the list and ask me anything about them.</div>
+        </div>
+        <div class="ai-input-area">
+            <input type="text" id="aiQuestion" placeholder="Type your message...">
+            <button class="btn btn-primary" onclick="sendQuestion()">Send</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleAiDrawer() {
+        document.getElementById('aiDrawer').classList.toggle('open');
+    }
+
+    document.getElementById('selectAll')?.addEventListener('change', (e) => {
+        const checked = e.target.checked;
+        document.querySelectorAll('.rowChk').forEach(chk => chk.checked = checked);
+    });
+
+    function confirmBulkDelete() {
+        const selected = document.querySelectorAll('.rowChk:checked').length;
+        if (selected === 0) { alert('Please select at least one file.'); return false; }
+        return confirm(`Delete ${selected} selected file(s)?`);
+    }
+
+    function appendMsg(cls, text) {
+        const box = document.getElementById('aiMessages');
+        const div = document.createElement('div');
+        div.className = cls;
+        div.textContent = text;
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+    }
+
+    async function sendQuestion() {
+        const input = document.getElementById('aiQuestion');
+        const q = input.value.trim();
+        if (!q) return;
+
+        const selectedIds = Array.from(document.querySelectorAll('.rowChk:checked')).map(c => Number(c.value));
+        if (selectedIds.length === 0) {
+            alert('Select at least one file first.');
+            return;
+        }
+
+        appendMsg('msg-user', q);
+        input.value = '';
+
+        try {
+            const res = await fetch('/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ question: q, selectedIds: selectedIds })
+            });
+            const data = await res.json();
+            appendMsg('msg-ai', data.answer || 'I couldn\'t process that.');
+        } catch (err) {
+            appendMsg('msg-ai', 'Error connecting to the server.');
+        }
+    }
+</script>
+
+</body>
+</html>
+
+------------------------------VERSION 2 CLOSED-->
+
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> SmartDocs </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base Variables & Modern Reset */
+        :root {
+            --primary: #4f46e5;      /* Indigo */
+            --primary-hover: #4338ca;
+            --secondary: #f1f5f9;
+            --accent: #8b5cf6;       /* Purple for external extract action */
+            --accent-hover: #7c3aed;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --danger: #ef4444;
+            --danger-hover: #dc2626;
+            --danger-light: #fef2f2;
+            --success-text: #059669;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius-md: 8px;
+            --radius-lg: 16px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Top Navigation Bar */
+        .topbar {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 40px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .topbar h1 { font-size: 1.25rem; font-weight: 700; color: var(--text-main); letter-spacing: -0.025em; }
+
+        /* Layout Container */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        /* Card Component */
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .card:hover { box-shadow: var(--shadow-lg); }
+
+        .card-header {
+            padding: 24px 32px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+        }
+
+        .header-content h2 { font-size: 1.125rem; font-weight: 600; color: var(--text-main); }
+        .header-content p { font-size: 0.875rem; color: var(--text-muted); margin-top: 4px; }
+
+        .card-body { padding: 32px; }
+
+        /* Buttons */
+        .btn {
+            padding: 10px 18px;
+            border-radius: var(--radius-md);
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+
+        .btn-danger { background: var(--danger-light); color: var(--danger); border: 1px solid transparent; }
+        .btn-danger:hover { background: var(--danger); color: white; }
+
+        .btn-outline { background: white; border: 1px solid var(--border-color); color: var(--text-main); }
+        .btn-outline:hover { background: var(--bg-color); border-color: #cbd5e1; color: var(--primary); }
+
+        .btn-accent { background: var(--accent); color: white; }
+        .btn-accent:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3); }
+
+        /* Upload Area */
+        .upload-area {
+            border: 2px dashed #cbd5e1;
+            border-radius: var(--radius-lg);
+            padding: 32px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--secondary);
+            transition: all 0.2s ease;
+        }
+        .upload-area:hover { border-color: var(--primary); background-color: #eef2ff; }
+        .upload-area input[type="file"] { font-size: 0.95rem; color: var(--text-muted); outline: none; }
+        .upload-area input[type="file"]::file-selector-button {
+            background: white; border: 1px solid var(--border-color); padding: 8px 16px; border-radius: var(--radius-md);
+            font-weight: 500; cursor: pointer; color: var(--text-main); margin-right: 16px; transition: 0.2s;
+        }
+        .upload-area input[type="file"]::file-selector-button:hover { background: var(--bg-color); border-color: var(--primary); color: var(--primary); }
+
+        .message { color: var(--success-text); font-size: 0.9rem; font-weight: 500; margin-top: 16px; }
+
+        /* Table */
+        table { width: 100%; border-collapse: separate; border-spacing: 0; }
+        th, td { padding: 16px 24px; font-size: 0.875rem; border-bottom: 1px solid var(--border-color); }
+        th { background: #f8fafc; font-weight: 600; color: var(--text-muted); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; text-align: left;}
+        tr { transition: background-color 0.2s; }
+        tbody tr:hover { background-color: #f1f5f9; }
+        tbody tr:last-child td { border-bottom: none; }
+
+        .file-name { font-weight: 500; display: flex; align-items: center; gap: 12px; color: var(--text-main); }
+        input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
+
+        /* AI Drawer Components (Original structure, Premium Styling) */
+        .ai-drawer {
+            position: fixed; top: 0; right: 0; height: 100vh; width: 450px;
+            transform: translateX(402px); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 1000; display: flex; box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+        }
+        .ai-drawer.open { transform: translateX(0); }
+
+        .ai-tab {
+            width: 48px; background: var(--primary); color: #fff; cursor: pointer;
+            writing-mode: vertical-rl; text-orientation: mixed;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 600; border-radius: 12px 0 0 12px; letter-spacing: 2px;
+            box-shadow: -4px 0 15px rgba(79, 70, 229, 0.3); transition: background 0.2s;
+            padding: 24px 0;
+        }
+        .ai-tab:hover { background: var(--primary-hover); }
+
+        .ai-panel { flex: 1; background: #ffffff; display: flex; flex-direction: column; border-left: 1px solid var(--border-color); }
+        .ai-header { padding: 24px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; background: #f8fafc; }
+        .ai-messages { flex: 1; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 16px; background: #ffffff; }
+
+        .msg-user { align-self: flex-end; background: var(--primary); color: white; padding: 12px 16px; border-radius: 16px 16px 4px 16px; max-width: 85%; font-size: 0.9rem; box-shadow: var(--shadow-sm); line-height: 1.5; }
+        .msg-ai { align-self: flex-start; background: #f1f5f9; color: var(--text-main); border: 1px solid var(--border-color); padding: 12px 16px; border-radius: 16px 16px 16px 4px; max-width: 85%; font-size: 0.9rem; box-shadow: var(--shadow-sm); line-height: 1.5; }
+
+        .ai-input-area { padding: 20px 24px; border-top: 1px solid var(--border-color); display: flex; gap: 12px; background: #ffffff; }
+        .ai-input-area input { flex: 1; padding: 12px 16px; border: 1px solid var(--border-color); border-radius: var(--radius-md); outline: none; font-size: 0.9rem; transition: border-color 0.2s; background: #f8fafc;}
+        .ai-input-area input:focus { border-color: var(--primary); background: #ffffff; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1); }
+    </style>
+</head>
+<body>
+
+<header class="topbar">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" color="#4f46e5"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M3 15h6"></path><path d="M6 12v6"></path></svg>
+    <h1>SmartDocs</h1>
+</header>
+
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <div class="header-content">
+                <h2>Upload File</h2>
+                <p>Select a document to securely upload to the server.</p>
+            </div>
+        </div>
+        <div class="card-body">
+            <form class="upload-area" method="POST" action="/upload" enctype="multipart/form-data">
+                <input type="file" name="file" required>
+                <button type="submit" class="btn btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                    Upload Document
+                </button>
+            </form>
+            <p class="message" th:text="${message}"></p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div class="header-content">
+                <h2>Uploaded Files</h2>
+                <p>Manage and perform actions on your data.</p>
+            </div>
+            <div style="display: flex; gap: 12px;">
+                <!-- Distinct Extractions button for external navigation -->
+                <a th:href="@{/extract}" class="btn btn-accent">
+                    Data Extraction
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+                <button type="submit" form="bulkDeleteForm" class="btn btn-danger" onclick="return confirmBulkDelete();">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    Delete Selected
+                </button>
+            </div>
+        </div>
+
+        <form id="bulkDeleteForm" action="/deleteSelected" method="POST"></form>
+
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                <tr>
+                    <th style="width: 50px; padding-left: 32px;"><input type="checkbox" id="selectAll"></th>
+                    <th>File Name</th>
+                    <th>Size</th>
+                    <th>Uploaded At</th>
+                    <th style="text-align: right; padding-right: 32px;">Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="file : ${files}">
+                    <td style="padding-left: 32px;"><input type="checkbox" class="rowChk" name="selectedIds" th:value="${file.id}" form="bulkDeleteForm"></td>
+                    <td>
+                        <div class="file-name">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline></svg>
+                            <span th:text="${file.name}"></span>
+                        </div>
+                    </td>
+                    <td th:text="${file.size / 1024} + ' KB'" style="color: var(--text-muted);"></td>
+                    <td th:text="${#temporals.format(file.uploadedAt, 'dd-MM-yyyy HH:mm:ss')}" style="color: var(--text-muted);"></td>
+                    <td style="text-align: right; padding-right: 32px;">
+                        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                            <a class="btn btn-outline" th:href="@{/files/{id}(id=${file.id})}">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                                Download
+                            </a>
+                            <form th:action="@{/delete/{id}(id=${file.id})}" method="POST" style="margin:0;">
+                                <button type="submit" class="btn btn-danger" onclick="return confirm('Delete this file?');">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                                    Delete
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div id="aiDrawer" class="ai-drawer">
+    <div class="ai-tab" onclick="toggleAiDrawer()">TALK WITH FILES</div>
+    <div class="ai-panel">
+        <div class="ai-header">
+            <span style="font-weight: 600; font-size: 1.05rem; display: flex; align-items: center; gap: 8px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+                AI Assistant
+            </span>
+            <button onclick="toggleAiDrawer()" style="background:none; border:none; font-size: 24px; cursor:pointer; color: var(--text-muted);">&times;</button>
+        </div>
+        <div id="aiMessages" class="ai-messages">
+            <div class="msg-ai">Hello! Select files from the list and ask me anything about them.</div>
+        </div>
+        <div class="ai-input-area">
+            <input type="text" id="aiQuestion" placeholder="Type your message..." onkeypress="handleKeyPress(event)">
+            <button class="btn btn-primary" onclick="sendQuestion()">Send</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleAiDrawer() {
+        document.getElementById('aiDrawer').classList.toggle('open');
+    }
+
+    document.getElementById('selectAll')?.addEventListener('change', (e) => {
+        const checked = e.target.checked;
+        document.querySelectorAll('.rowChk').forEach(chk => chk.checked = checked);
+    });
+
+    function confirmBulkDelete() {
+        const selected = document.querySelectorAll('.rowChk:checked').length;
+        if (selected === 0) { alert('Please select at least one file.'); return false; }
+        return confirm(`Delete ${selected} selected file(s)?`);
+    }
+
+    function appendMsg(cls, text) {
+        const box = document.getElementById('aiMessages');
+        const div = document.createElement('div');
+        div.className = cls;
+        div.textContent = text;
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+    }
+
+    function handleKeyPress(e) {
+        if (e.key === 'Enter') {
+            sendQuestion();
+        }
+    }
+
+    async function sendQuestion() {
+        const input = document.getElementById('aiQuestion');
+        const q = input.value.trim();
+        if (!q) return;
+
+        const selectedIds = Array.from(document.querySelectorAll('.rowChk:checked')).map(c => Number(c.value));
+        if (selectedIds.length === 0) {
+            alert('Select at least one file first.');
+            if (!document.getElementById('aiDrawer').classList.contains('open')) {
+                toggleAiDrawer();
+            }
+            return;
+        }
+
+        appendMsg('msg-user', q);
+        input.value = '';
+
+        try {
+            const res = await fetch('/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ question: q, selectedIds: selectedIds })
+            });
+            const data = await res.json();
+            appendMsg('msg-ai', data.answer || 'I couldn\'t process that.');
+        } catch (err) {
+            appendMsg('msg-ai', 'Error connecting to the server.');
+        }
+    }
+</script>
+
+</body>
+</html>
